@@ -3,3 +3,36 @@ primaryColor = "#B45309"
 backgroundColor = "#FAF7F2"
 secondaryBackgroundColor = "#EFE9DF"
 textColor = "#1F2937"
+dark_mode = st.toggle("Dark Mode", value=False, key="dark_mode_toggle")
+if dark_mode:
+    bg_app = "#0F172A"
+    bg_card = "#1E293B"
+    border_card = "#334155"
+    text_main = "#F1F5F9"
+    text_muted = "#94A3B8"
+else:
+    bg_app = "#FAF7F2"
+    bg_card = "#FFFFFF"
+    border_card = "#E8E2D5"
+    text_main = "#1F2937"
+    text_muted = "#4B5563"
+
+st.markdown(
+    f"""
+    <style>
+    .stApp {{
+        background-color: {bg_app};
+        color: {text_main};
+    }}
+    [data-testid="stMetric"], [data-testid="stVerticalBlockBorderWrapper"] {{
+        background-color: {bg_card};
+        border-color: {border_card};
+        color: {text_main};
+    }}
+    .stCaption, p, li {{
+        color: {text_muted};
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
