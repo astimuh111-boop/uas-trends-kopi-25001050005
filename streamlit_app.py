@@ -183,9 +183,11 @@ with tabs[0]:   # Ringkasan
     tabel = ring.copy()
     tabel["Tanggal Puncak"] = tabel["Tanggal Puncak"].map(format_tanggal)
     st.dataframe(tabel.drop(columns=["Kemiringan"]), hide_index=True, width="stretch")
-    st.subheader("Temuan")
-    for kalimat in temuan(df):
-        st.markdown(f"- {kalimat}")
+    st.markdown('<div class="insight-card">', unsafe_allow_html=True)
+        st.subheader("Temuan")
+        for kalimat in temuan(df):
+            st.markdown(f"- {kalimat}")
+        st.markdown('</div>', unsafe_allow_html=True)
 
 with tabs[1]:   # Grafik Tren
     st.pyplot(figure_tren(df, halus))
