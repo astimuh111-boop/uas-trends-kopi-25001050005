@@ -133,7 +133,7 @@ def figure_dashboard(df, judul="Dashboard Tren Kopi Kekinian Indonesia (2026)"):
     fig.suptitle(judul, fontsize=16, fontweight="bold")
     gambar_tren(fig.add_subplot(2, 2, 1), df, halus=False)
     gambar_rata_rata(fig.add_subplot(2, 2, 2), df)
-    gambar_porsi(fig.add_subplot(2, 2, 3), df)
+    gambar_pie(fig.add_subplot(2, 2, 3), df)
     gambar_bulanan(fig.add_subplot(2, 2, 4), df, fig)
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
     return fig
