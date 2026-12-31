@@ -30,8 +30,8 @@ from laporan import teks_laporan, simpan_semua
 # =============================================================================
 # BAGIAN 1. PENGATURAN (boleh diubah)
 # =============================================================================
-NAMA_APLIKASI = "Analisis Google Trends"
-SUBJUDUL = "Membandingkan minat pencarian beberapa kata kunci dari data Google Trends."
+NAMA_APLIKASI = "Tren Kopi Kekinian Indonesia"
+SUBJUDUL = "Perbandingan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends."
 NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Unduh Laporan"]
 
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
