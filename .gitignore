@@ -1,0 +1,8 @@
+# File yang tidak perlu diunggah ke GitHub
+__pycache__/
+*.pyc
+venv/
+build/
+dist/
+*.spec
+hasil/
