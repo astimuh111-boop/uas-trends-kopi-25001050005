@@ -25,7 +25,7 @@ def cari_baris_header(baris_baris):
     """Mencari nomor baris yang berisi judul kolom (misalnya 'Week,Shopee: (Indonesia)')."""
     for i, baris in enumerate(baris_baris):
         bagian = baris.split(",")
-kolom_awal = bagian[0].strip().strip('"').strip("'").lower()
+        kolom_awal = bagian[0].strip().strip('"').strip("'").lower()
 if len(bagian) >= 2 and kolom_awal in KOLOM_WAKTU:
     # Cadangan: baris pertama yang berisi koma dan baris sesudahnya diawali tanggal
     for i, baris in enumerate(baris_baris[:-1]):
@@ -83,7 +83,7 @@ def baca_trends_teks(teks):
         raise ValueError("File harus berisi kolom waktu dan minimal satu kata kunci.")
 
     df = df.rename(columns={df.columns[0]: "Tanggal"})
-    df.columns = ["Tanggal"] + [rapikan_nama_kolom(c) for c in df.columns[1:]]
+    df.columns = ["Tanggal"] + [rapikan_nama_kolom(c.strip('"').strip("'")) for c in df.columns[1:]]
     df["Tanggal"] = pd.to_datetime(df["Tanggal"], errors="coerce")
     df = df.dropna(subset=["Tanggal"])
 
