@@ -57,6 +57,11 @@ st.markdown(
         border-radius: 12px;
         padding: 14px 16px;
     }
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FAF7F2;
+        border: 1px solid #E5DEC9;
+        border-radius: 12px;
+    }
     </style>
     """,
     unsafe_allow_html=True,
