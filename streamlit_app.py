@@ -172,7 +172,7 @@ k4.metric("Tren paling naik", naik["Kata Kunci"], f"{naik['Kemiringan']:+.2f} po
 tabs = st.tabs(NAMA_TAB)
 
 with tabs[0]:   # Ringkasan
-        kol_kiri, kol_kanan = st.columns([1.55, 1], gap="large")
+        kol_kiri, kol_kanan = st.columns([1.8, 1], gap="medium")
 
         with kol_kiri:
             tabel = ring.copy()
@@ -190,15 +190,11 @@ with tabs[0]:   # Ringkasan
                 merek_teratas["Rata-rata"] - merek_terendah["Rata-rata"]
             )
             with st.container(border=True):
-                st.subheader("Quick Insight")
-                st.write(
-                    f"Selisih rata-rata **{merek_teratas['Kata Kunci']}** vs "
-                    f"**{merek_terendah['Kata Kunci']}** sebesar "
-                    f"**{selisih_rata:.1f} poin**."
-                )
-
-            with st.container(border=True):
                 st.subheader("Temuan")
+                st.caption(
+                    f"Quick Insight: Selisih rata-rata {merek_teratas['Kata Kunci']} vs "
+                    f"{merek_terendah['Kata Kunci']} sebesar {selisih_rata:.1f} poin."
+                )
                 for kalimat in temuan(df):
                     st.markdown(f"- {kalimat}")
 
