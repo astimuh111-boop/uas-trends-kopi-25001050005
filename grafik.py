@@ -71,6 +71,21 @@ def gambar_porsi(ax, df):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
+def gambar_pie(ax, df):
+    porsi = porsi_minat(df)
+    warna = warna_kata_kunci(df)
+    _, _, persen = ax.pie(
+        porsi.values,
+        labels=porsi.index,
+        autopct="%.1f%%",
+        startangle=90,
+        colors=[warna[k] for k in porsi.index],
+        wedgeprops={"edgecolor": "white", "linewidth": 2},
+    )
+    for teks in persen:
+        teks.set_color("white")
+        teks.set_fontweight("bold")
+    ax.set_title("Porsi Minat dari Total")
 
 def gambar_bulanan(ax, df, fig):
     tabel = rata_per_bulan(df)
