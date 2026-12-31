@@ -72,21 +72,23 @@ Proyek ini adalah bahan UAS mata kuliah **Pemrograman Python (Basic Programming)
 ## 2. Struktur Folder
 
 ```
-trends_online/
-├── streamlit_app.py         # program utama: tampilan halaman web (Streamlit)
-├── utilitas.py              # membaca dan merapikan file CSV Google Trends
-├── analisis.py              # menghitung ringkasan, tren, porsi, rata-rata bulanan, temuan
-├── grafik.py                # membuat grafik dengan Matplotlib
-├── laporan.py               # menyusun laporan TXT, Excel, PNG
-├── requirements.txt         # daftar library (dibaca otomatis oleh Streamlit saat online)
-├── .gitignore               # daftar file yang tidak diunggah ke GitHub
-├── README.md                # dokumen ini (diisi identitas dan daftar perubahan)
-├── PANDUAN_INSTALASI.md     # menginstal Python, VS Code, dan library (Windows dan Mac)
-├── PANDUAN_ONLINE.md        # membuat akun GitHub, mengunggah proyek, dan deploy online
-├── PANDUAN_MODIFIKASI.md    # 12 latihan mengubah aplikasi (Level 1-3)
-└── data/
-    ├── contoh_ecommerce_2026.csv   # contoh data (hapus setelah memasang data sendiri)
-    └── contoh_kuliner_2026.csv     # contoh data (hapus setelah memasang data sendiri)
+uas-trends-kopi-25001050005/
+├── .streamlit/
+│   └── config.toml            # tema visual Warm Ivory aplikasi Streamlit
+├── data/
+│   └── kopi_trends.csv        # data Google Trends (53 periode mingguan)
+├── streamlit_app.py           # program utama: tampilan halaman web (Streamlit)
+├── utilitas.py                # membaca dan merapikan file kopi_trends.csv
+├── analisis.py                # menghitung ringkasan, tren, porsi, bulanan, temuan
+├── grafik.py                  # membuat grafik & dashboard Matplotlib
+├── laporan.py                 # menyusun laporan TXT, Excel, PNG
+├── requirements.txt           # daftar library (dibaca otomatis oleh Streamlit)
+├── .gitignore                 # daftar file yang tidak diunggah ke GitHub
+├── README.md                  # dokumen ini (identitas, sumber data, perubahan)
+├── PANDUAN_INSTALASI.md       # menginstal Python, VS Code, dan library
+├── PANDUAN_ONLINE.md          # membuat akun GitHub, unggah proyek, deploy online
+└── PANDUAN_MODIFIKASI.md      # latihan mengubah aplikasi
+
 ```
 
 ---
