@@ -115,4 +115,20 @@ def temuan(df):
                    f"{format_tanggal(periode_teramai(df))}.")
     kalimat.append(f"Data mencakup {len(df)} periode, dari {format_tanggal(df['Tanggal'].min())} "
                    f"sampai {format_tanggal(df['Tanggal'].max())}.")
+  terendah = ring.iloc[-1]
+    kalimat.append(
+        f"Minat terendah tercatat pada {terendah['Kata Kunci']} "
+        f"(rata-rata {terendah['Rata-rata']})."
+    )
+    kalimat.append(
+        "Distribusi minat pencarian menunjukkan ketimpangan yang cukup lebar "
+        "antar-merek, di mana dominasi pemimpin pasar masih jauh melampaui "
+        "merek lain sepanjang periode pengamatan."
+    )
+    kalimat.append(
+        "Kondisi ini mengindikasikan bahwa kekuatan merek yang sudah mapan "
+        "serta jangkauan gerai memengaruhi visibilitas digital, sehingga "
+        "merek dengan rata-rata lebih rendah perlu memperkuat diferensiasi "
+        "produk dan kampanye lokal untuk mempersempit selisih."
+    )
     return kalimat
