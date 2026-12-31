@@ -105,6 +105,7 @@ with st.sidebar:
 # =============================================================================
 st.title(NAMA_APLIKASI)
 st.write(SUBJUDUL)
+st.caption("Dibuat oleh: Asti Muharani (25001050005) - Bisnis Digital")
 
 if teks is None:
     st.info("Pilih file di panel kiri, atau unggah file CSV dari Google Trends.")
