@@ -205,19 +205,18 @@ with tabs[0]:   # Ringkasan
             selisih_rata = float(
                 merek_teratas["Rata-rata"] - merek_terendah["Rata-rata"]
             )
-            with st.container(border=True):
-                st.markdown('<div class="judul-pill">Quick Insight</div>', unsafe_allow_html=True)
-                st.write(
-                    f"Selisih rata-rata **{merek_teratas['Kata Kunci']}** vs "
-                    f"**{merek_terendah['Kata Kunci']}** sebesar "
-                    f"**{selisih_rata:.1f} poin**."
-                )
+    with st.container(border=True):
+    st.markdown('<span class="judul-pill">Quick Insight</span>', unsafe_allow_html=True)
+    st.write(
+        f"Selisih rata-rata **{merek_teratas['Kata Kunci']}** vs "
+        f"**{merek_terendah['Kata Kunci']}** sebesar "
+        f"**{selisih_rata:.1f} poin**."
+    )
 
-        with st.container(border=True):
-            st.markdown('<div class="judul-pill">Temuan</div>', unsafe_allow_html=True)
-            for kalimat in temuan(df):
-                st.markdown(f"- {kalimat}")
-
+with st.container(border=True):
+    st.markdown('<span class="judul-pill">Temuan</span>', unsafe_allow_html=True)
+    for kalimat in temuan(df):
+        st.markdown(f"- {kalimat}")
 with tabs[1]:   # Grafik Tren
     st.pyplot(figure_tren(df, halus))
 
