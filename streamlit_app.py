@@ -56,61 +56,41 @@ st.markdown(
         margin-bottom: 10px;
     }
 
-    /* Kotak 4 metrik atas: tinggi seragam & isi di tengah */
-    [data-testid="stMetric"] {
+[data-testid="stMetric"] {
         background-color: #FFFFFF;
         border: 1px solid #E5DEC9;
-        border-radius: 12px;
-        padding: 16px 14px;
-        min-height: 152px;
+        border-left: 4px solid #C8B69B;
+        border-radius: 10px;
+        padding: 14px 16px;
+        min-height: 118px;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 10px;
+        justify-content: space-between;
+        box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04);
     }
 
-    /* Judul/label 4 metrik: kotak persegi lembut (bukan oval), lebih besar & berjarak */
-    [data-testid="stMetricLabel"] {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        margin-bottom: 2px;
-    }
     [data-testid="stMetricLabel"] > div {
-        display: inline-block;
-        background-color: #F4EFE6;
-        border: 1px solid #D8CBB8;
-        color: #6B4206;
-        font-weight: 700;
-        font-size: 0.94rem;
-        letter-spacing: 0.01em;
-        padding: 6px 14px;
-        border-radius: 8px;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        color: #6B5E4C;
+        font-weight: 600;
+        font-size: 0.88rem;
     }
 
-    /* Nilai (5, 53, Kopi Kenangan) di tengah & ada jarak dari judul */
     [data-testid="stMetricValue"] {
-        width: 100%;
-        display: flex;
-        justify-content: center;
         color: #1F2937;
-        font-size: 1.55rem;
+        font-size: 1.45rem;
         font-weight: 700;
         line-height: 1.25;
-        margin-top: 2px;
+        margin-top: 6px;
     }
 
-    /* Delta hijau (+0.53 poin/periode) ikut di tengah */
     [data-testid="stMetricDelta"] {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
         color: #15803D !important;
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: 0.86rem;
+        margin-top: 4px;
     }
     [data-testid="stMetricDelta"] svg {
         fill: #15803D !important;
