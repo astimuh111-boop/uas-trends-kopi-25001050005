@@ -137,7 +137,7 @@ def daftar_file_contoh():
 
 @st.cache_data
 def buat_file_laporan(df, nama_sumber):
-    """Membuat laporan TXT, Excel, dan PNG, lalu mengembalikan isinya (bytes) untuk diunduh."""
+# Membuat laporan TXT, Excel, dan PNG, lalu mengembalikan isinya (bytes) untuk diunduh.
     with tempfile.TemporaryDirectory() as folder:
         hasil = {}
         for path in simpan_semua(df, folder, nama_sumber):
