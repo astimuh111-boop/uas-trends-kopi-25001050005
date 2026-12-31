@@ -190,7 +190,7 @@ if "buka_dashboard" not in st.session_state:
     st.session_state.buka_dashboard = False
 
 if not st.session_state.buka_dashboard:
-    st.markdown(
+st.markdown(
         """
         <div style="background: linear-gradient(135deg, #FAF7F2 0%, #EFE9DF 100%); border: 1px solid #DFD5C5; border-radius: 16px; padding: 28px 32px; margin: 12px 0 18px 0;">
             <div style="display: inline-block; background-color: #FFFFFF; border: 1px solid #DFD5C5; color: #845309; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">UAS PEMROGRAMAN PYTHON - BISNIS DIGITAL</div>
@@ -201,10 +201,6 @@ if not st.session_state.buka_dashboard:
         """,
         unsafe_allow_html=True,
     )
-    if st.button("Dashboard", type="primary"):
-        st.session_state.buka_dashboard = True
-        st.rerun()
-    st.stop()
 
 if st.button("<- Kembali ke Halaman Awal"):
     st.session_state.buka_dashboard = False
