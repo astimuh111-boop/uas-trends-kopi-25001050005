@@ -199,10 +199,8 @@ st.markdown(
             <p style="margin: 0; color: #78716C; font-size: 0.9rem;">Dibuat oleh: Asti Muharani (25001050005) | File: kopi_trends.csv</p>
         </div>
         """,
-        )
         unsafe_allow_html=True,
     )
-
 if st.button("<- Kembali ke Halaman Awal"):
     st.session_state.buka_dashboard = False
     st.rerun()
