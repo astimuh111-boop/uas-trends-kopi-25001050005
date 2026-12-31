@@ -172,20 +172,35 @@ k4.metric("Tren paling naik", naik["Kata Kunci"], f"{naik['Kemiringan']:+.2f} po
 tabs = st.tabs(NAMA_TAB)
 
 with tabs[0]:   # Ringkasan
-    tabel = ring.copy()
-    tabel["Tanggal Puncak"] = tabel["Tanggal Puncak"].map(format_tanggal)
-    st.dataframe(tabel.drop(columns=["Kemiringan"]), hide_index=True, width="stretch")
-    merek_teratas = ring.iloc[0]
-    merek_terendah = ring.iloc[-1]
-    selisih_rata = float(merek_teratas["Rata-rata"] - merek_terendah["Rata-rata"])
-    st.caption(
-        f"Quick Insight: Selisih rata-rata {merek_teratas['Kata Kunci']} vs "
-        f"{merek_terendah['Kata Kunci']} sebesar {selisih_rata:.1f} poin."
-    )
-    with st.container(border=True):
-            st.subheader("Temuan")
-            for kalimat in temuan(df):
-                st.markdown(f"- {kalimat}")
+    kol_kiri, kol_kanan = st.columns([1.55, 1], gap="large")
+
+        with kol_kiri:
+            tabel = ring.copy()
+            tabel["Tanggal Puncak"] = tabel["Tanggal Puncak"].map(format_tanggal)
+            st.dataframe(
+                tabel.drop(columns=["Kemiringan"]),
+                hide_index=True,
+                width="stretch",
+            )
+
+        with kol_kanan:
+            merek_teratas = ring.iloc[0]
+            merek_terendah = ring.iloc[-1]
+            selisih_rata = float(
+                merek_teratas["Rata-rata"] - merek_terendah["Rata-rata"]
+            )
+            with st.container(border=True):
+                st.subheader("Quick Insight")
+                st.write(
+                    f"Selisih rata-rata **{merek_teratas['Kata Kunci']}** vs "
+                    f"**{merek_terendah['Kata Kunci']}** sebesar "
+                    f"**{selisih_rata:.1f} poin**."
+                )
+
+            with st.container(border=True):
+                st.subheader("Temuan")
+                for kalimat in temuan(df):
+                    st.markdown(f"- {kalimat}")
 
 with tabs[1]:   # Grafik Tren
     st.pyplot(figure_tren(df, halus))
