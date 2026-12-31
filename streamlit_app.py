@@ -38,7 +38,6 @@ FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
 st.markdown(
-    """
     <style>
     html, body, [class*="css"] {
         font-family: "Source Sans Pro", "Inter", system-ui, sans-serif;
