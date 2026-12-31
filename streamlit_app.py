@@ -37,40 +37,6 @@ NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Un
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
-if "mulai_dashboard" not in st.session_state:
-    st.session_state.mulai_dashboard = True
-
-st.markdown(
-    """
-    <div style="
-        background: linear-gradient(135deg, #FAF7F2 0%, #EFE9DF 100%);
-        border: 1px solid #DFD5C5;
-        border-radius: 16px;
-        padding: 24px 28px;
-        margin-bottom: 18px;
-    ">
-        <div style="
-            display: inline-block;
-            background-color: #FFFFFF;
-            border: 1px solid #DFD5C5;
-            color: #845309;
-            font-weight: 700;
-            font-size: 0.82rem;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 10px;
-        ">UAS PEMROGRAMAN PYTHON • BISNIS DIGITAL</div>
-        <h1 style="margin: 0 0 6px 0; color: #1F2937; font-size: 2rem;">
-            Tren Kopi Kekinian Indonesia
-        </h1>
-        <p style="margin: 0; color: #57534E; font-size: 0.98rem;">
-            Analisis minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee
-            berdasarkan <code>data/kopi_trends.csv</code>.
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
 st.markdown(
     """
     <style>
@@ -133,47 +99,26 @@ st.markdown(
         fill: #15803D !important;
     }
 
-    /* Baris tab ke tengah & berjarak rapi */
-    div[data-testid="stTabs"] > div[role="tablist"] {
-        display: flex;
-        justify-content: center !important;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
+    /* Baris tab ke tengah & rapi */
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+    [data-testid="stTabs"] [data-baseweb="tab-border"] {
+        display: none !important;
     }
-    div[data-testid="stTabs"] button[role="tab"] {
-        padding: 8px 14px;
-        font-weight: 600;
-    }
-    /* Paksa tablist & wrapper dalamnya ke tengah */
-    div[data-testid="stTabs"] > div[role="tablist"],
-    [data-baseweb="tab-list"] {
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100% !important;
-        margin: 0 auto !important;
-    }
-
-    [data-baseweb="tab-list"] > div {
+    [data-testid="stTabs"] [role="tablist"] {
         display: flex !important;
         justify-content: center !important;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
+        width: fit-content !important;
+        max-width: 100% !important;
+        margin-inline: auto !important;
+        border-bottom: 1px solid #E5DEC9 !important;
+        padding-bottom: 4px !important;
     }
-
-    div[data-testid="stTabs"] button[role="tab"] {
+    [data-testid="stTabs"] button[role="tab"] {
         padding: 8px 14px;
         font-weight: 600;
     }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-
 # =============================================================================
 # BAGIAN 2. FUNGSI BANTU
 # =============================================================================
@@ -238,9 +183,30 @@ with st.sidebar:
 # =============================================================================
 # BAGIAN 4. MEMBACA DATA
 # =============================================================================
-st.title(NAMA_APLIKASI)
-st.write(SUBJUDUL)
 st.caption("Dibuat oleh: Asti Muharani (25001050005) - Bisnis Digital")
+if "buka_dashboard" not in st.session_state:
+    st.session_state.buka_dashboard = False
+
+if not st.session_state.buka_dashboard:
+    st.markdown(
+        """
+        <div style="background: linear-gradient(135deg, #FAF7F2 0%, #EFE9DF 100%); border: 1px solid #DFD5C5; border-radius: 16px; padding: 28px 32px; margin: 12px 0 18px 0;">
+            <div style="display: inline-block; background-color: #FFFFFF; border: 1px solid #DFD5C5; color: #845309; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">UAS PEMROGRAMAN PYTHON • BISNIS DIGITAL</div>
+            <h1 style="margin: 0 0 8px 0; color: #1F2937; font-size: 2.1rem;">Tren Kopi Kekinian Indonesia</h1>
+            <p style="margin: 0 0 10px 0; color: #44403C; font-size: 1rem;">Perbandingan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends.</p>
+            <p style="margin: 0; color: #78716C; font-size: 0.9rem;">Dibuat oleh: Asti Muharani (25001050005) • File: kopi_trends.csv</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.button("Dashboard", type="primary"):
+        st.session_state.buka_dashboard = True
+        st.rerun()
+    st.stop()
+
+if st.button("← Kembali ke Halaman Awal"):
+    st.session_state.buka_dashboard = False
+    st.rerun()
 
 if teks is None:
     st.info("Pilih file di panel kiri, atau unggah file CSV dari Google Trends.")
