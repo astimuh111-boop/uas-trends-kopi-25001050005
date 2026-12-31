@@ -38,12 +38,13 @@ def gambar_tren(ax, df, halus=False):
     data = rata_bergerak(df) if halus else df
     warna = warna_kata_kunci(df)
     for kata in daftar_kata_kunci(df):
-        ax.plot(data["Tanggal"], data[kata], label=kata, color=warna[kata], linewidth=2)
+        ax.plot(data["Tanggal"], data[kata], label=kata, color=warna[kata], linewidth=3, marker="o", markersize=4)
     ax.xaxis.set_major_formatter(FuncFormatter(_label_tanggal))
     ax.set_title("Tren Pencarian Kopi Kekinian Indonesia" + (" (rata-rata 4 periode)" if halus else ""))
     ax.set_ylabel("Minat relatif (0-100)")
     ax.set_ylim(0, 105)
-    ax.legend(frameon=False, ncol=min(5, len(daftar_kata_kunci(df))), loc="upper left")
+    ax.legend(frameon=False, ncol=min(5, len(daftar_kata_kunci(df))), loc="upper right")
+```[cite: 13, 17]
     _rapikan(ax)
 
 
@@ -100,7 +101,7 @@ def figure_tren(df, halus=False):
 def figure_perbandingan(df):
     fig = Figure(figsize=(9, 4.8), dpi=100)
     gambar_rata_rata(fig.add_subplot(121), df)
-    gambar_porsi(fig.add_subplot(122), df)
+    gambar_pie(fig.add_subplot(122), df)
     fig.tight_layout()
     return fig
 
@@ -114,10 +115,11 @@ def figure_bulanan(df):
 
 def figure_dashboard(df, judul="Dashboard Tren Kopi Kekinian Indonesia (2026)"):
     """Dashboard 2 x 2 untuk disimpan sebagai PNG."""
-    fig = Figure(figsize=(14, 9), dpi=100)
+    fig = Figure(figsize=(16, 10), dpi=100)
     fig.suptitle(judul, fontsize=16, fontweight="bold")
-    gambar_tren(fig.add_subplot(2, 2, (1, 2)), df, halus=False)
-    gambar_rata_rata(fig.add_subplot(2, 2, 3), df)
+    gambar_tren(fig.add_subplot(2, 2, 1), df, halus=False)
+    gambar_rata_rata(fig.add_subplot(2, 2, 2), df)
+    gambar_porsi(fig.add_subplot(2, 2, 3), df)
     gambar_bulanan(fig.add_subplot(2, 2, 4), df, fig)
     fig.tight_layout()
     return fig
