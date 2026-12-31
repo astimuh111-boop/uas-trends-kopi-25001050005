@@ -12,7 +12,7 @@ from utilitas import daftar_kata_kunci
 from analisis import ringkasan, porsi_minat, rata_bergerak, rata_per_bulan
 
 # Satu warna tetap untuk setiap kata kunci (urutan sama di semua grafik)
-WARNA = ["#2563EB", "#EC4899", "#F59E0B", "#10B981", "#8B5CF6"]
+WARNA = ["#0284C7", "#E11D48", "#D97706", "#0D9488", "#4F46E5"]
 
 
 def warna_kata_kunci(df):
