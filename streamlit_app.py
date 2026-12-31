@@ -124,12 +124,12 @@ st.markdown(
 # =============================================================================
 @st.cache_data
 def muat_data(teks):
-    """Membaca isi file CSV Google Trends. Hasilnya disimpan (cache) agar tidak dihitung ulang."""
+# Membaca isi file CSV Google Trends. Hasilnya disimpan (cache) agar tidak dihitung ulang.
     return baca_trends_teks(teks)
 
 
 def daftar_file_contoh():
-    """Nama-nama file CSV di folder data/."""
+# Nama-nama file CSV di folder data/.
     if not os.path.isdir(FOLDER_DATA):
         return []
     return sorted(f for f in os.listdir(FOLDER_DATA) if f.lower().endswith(".csv"))
