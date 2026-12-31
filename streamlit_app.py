@@ -40,24 +40,6 @@ st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
 st.markdown(
     """
     <style>
-    st.markdown(
-    """
-    <style>
-    .judul-pill {
-        display: inline-block;
-        background-color: #EFE9DF;
-        border: 1px solid #DFD5C5;
-        color: #845309;
-        font-weight: 700;
-        font-size: 0.92rem;
-        padding: 4px 12px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     html, body, [class*="css"] {
