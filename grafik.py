@@ -74,7 +74,7 @@ def gambar_porsi(ax, df):
 
 def gambar_bulanan(ax, df, fig):
     tabel = rata_per_bulan(df)
-    gambar = ax.imshow(tabel.values, cmap="Blues", aspect="auto", vmin=0, vmax=100)
+    gambar = ax.imshow(tabel.values, cmap="Oranges", aspect="auto", vmin=0, vmax=100)
     ax.set_xticks(range(tabel.shape[1]))
     ax.set_xticklabels([k.split()[0] for k in tabel.columns], rotation=0)
     ax.set_yticks(range(tabel.shape[0]))
