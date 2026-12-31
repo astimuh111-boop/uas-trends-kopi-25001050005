@@ -172,7 +172,7 @@ k4.metric("Tren paling naik", naik["Kata Kunci"], f"{naik['Kemiringan']:+.2f} po
 tabs = st.tabs(NAMA_TAB)
 
 with tabs[0]:   # Ringkasan
-    kol_kiri, kol_kanan = st.columns([1.55, 1], gap="large")
+        kol_kiri, kol_kanan = st.columns([1.55, 1], gap="large")
 
         with kol_kiri:
             tabel = ring.copy()
