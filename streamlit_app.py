@@ -186,15 +186,17 @@ with st.sidebar:
 st.caption("Dibuat oleh: Asti Muharani (25001050005) - Bisnis Digital")
 if "buka_dashboard" not in st.session_state:
     st.session_state.buka_dashboard = False
+if "buka_dashboard" not in st.session_state:
+    st.session_state.buka_dashboard = False
 
 if not st.session_state.buka_dashboard:
     st.markdown(
         """
         <div style="background: linear-gradient(135deg, #FAF7F2 0%, #EFE9DF 100%); border: 1px solid #DFD5C5; border-radius: 16px; padding: 28px 32px; margin: 12px 0 18px 0;">
-            <div style="display: inline-block; background-color: #FFFFFF; border: 1px solid #DFD5C5; color: #845309; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">UAS PEMROGRAMAN PYTHON • BISNIS DIGITAL</div>
+            <div style="display: inline-block; background-color: #FFFFFF; border: 1px solid #DFD5C5; color: #845309; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">UAS PEMROGRAMAN PYTHON - BISNIS DIGITAL</div>
             <h1 style="margin: 0 0 8px 0; color: #1F2937; font-size: 2.1rem;">Tren Kopi Kekinian Indonesia</h1>
             <p style="margin: 0 0 10px 0; color: #44403C; font-size: 1rem;">Perbandingan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends.</p>
-            <p style="margin: 0; color: #78716C; font-size: 0.9rem;">Dibuat oleh: Asti Muharani (25001050005) • File: kopi_trends.csv</p>
+            <p style="margin: 0; color: #78716C; font-size: 0.9rem;">Dibuat oleh: Asti Muharani (25001050005) | File: kopi_trends.csv</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -204,47 +206,9 @@ if not st.session_state.buka_dashboard:
         st.rerun()
     st.stop()
 
-if st.button("← Kembali ke Halaman Awal"):
+if st.button("<- Kembali ke Halaman Awal"):
     st.session_state.buka_dashboard = False
     st.rerun()
-if not st.session_state.buka_dashboard:
-    st.markdown(
-        """
-        <div style="background: linear-gradient(135deg, #FAF7F2 0%, #EFE9DF 100%); border: 1px solid #DFD5C5; border-radius: 16px; padding: 28px 32px; margin: 12px 0 18px 0;">
-            <div style="display: inline-block; background-color: #FFFFFF; border: 1px solid #DFD5C5; color: #845309; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">UAS PEMROGRAMAN PYTHON • BISNIS DIGITAL</div>
-            <h1 style="margin: 0 0 8px 0; color: #1F2937; font-size: 2.1rem;">Tren Kopi Kekinian Indonesia</h1>
-            <p style="margin: 0 0 10px 0; color: #44403C; font-size: 1rem;">Perbandingan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends.</p>
-            <p style="margin: 0; color: #78716C; font-size: 0.9rem;">Dibuat oleh: Asti Muharani (25001050005) • File: kopi_trends.csv</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    if st.button("Dashboard", type="primary"):
-        st.session_state.buka_dashboard = True
-        st.rerun()
-    st.stop()
-
-if st.button("← Kembali ke Halaman Awal"):
-    st.session_state.buka_dashboard = False
-    st.rerun()
-
-if teks is None:
-    st.info("Pilih file di panel kiri, atau unggah file CSV dari Google Trends.")
-    st.stop()
-
-try:
-    df = muat_data(teks)
-except ValueError as e:
-    st.error(f"File tidak bisa dibaca: {e}")
-    st.stop()
-
-kata_kunci = daftar_kata_kunci(df)
-ring = ringkasan(df)
-
-st.caption(f"File: {nama_file}  |  {len(df)} periode, {format_tanggal(df['Tanggal'].min())} - "
-           f"{format_tanggal(df['Tanggal'].max())}  |  Kata kunci: {', '.join(kata_kunci)}")
-
-
 # =============================================================================
 # BAGIAN 5. ANGKA UTAMA
 # =============================================================================
