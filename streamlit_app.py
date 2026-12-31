@@ -51,30 +51,6 @@ st.markdown(
         border-radius: 999px;
         margin-bottom: 10px;  
     }
-    st.markdown(
-    """
-    <style>
-    .judul-pill {
-        display: inline-block;
-        background-color: #EFE9DF;
-        border: 1px solid #DFD5C5;
-        color: #845309;
-        font-weight: 700;
-        font-size: 0.92rem;
-        padding: 4px 12px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-    }
-    [data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #E5DEC9;
-        border-radius: 12px;
-        padding: 14px 16px;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
     </style>
     """,
     unsafe_allow_html=True,
