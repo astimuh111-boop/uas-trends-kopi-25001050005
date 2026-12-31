@@ -40,27 +40,75 @@ st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
 st.markdown(
     """
     <style>
+    html, body, [class*="css"] {
+        font-family: "Source Sans Pro", "Inter", system-ui, sans-serif;
+    }
+
     .judul-pill {
         display: inline-block;
         background-color: #EFE9DF;
         border: 1px solid #DFD5C5;
         color: #845309;
         font-weight: 700;
-        font-size: 0.92rem;
+        font-size: 0.90rem;
         padding: 4px 12px;
         border-radius: 999px;
         margin-bottom: 10px;
     }
+
+    /* Samakan tinggi & bentuk 4 kartu metrik */
     [data-testid="stMetric"] {
         background-color: #FFFFFF;
         border: 1px solid #E5DEC9;
         border-radius: 12px;
         padding: 14px 16px;
+        min-height: 138px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
+
+    /* Judul/label kartu metrik jadi pill ivory seperti Quick Insight & Temuan */
+    [data-testid="stMetricLabel"] > div {
+        display: inline-block;
+        background-color: #EFE9DF;
+        border: 1px solid #DFD5C5;
+        color: #845309;
+        font-weight: 700;
+        font-size: 0.84rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #1F2937;
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    /* Delta (khusus Tren paling naik) tetap hijau & rapi */
+    [data-testid="stMetricDelta"] {
+        color: #15803D !important;
+        font-weight: 600;
+        font-size: 0.86rem;
+    }
+    [data-testid="stMetricDelta"] svg {
+        fill: #15803D !important;
+    }
+
+    /* Kotak Quick Insight & Temuan bernuansa ivory */
     [data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FAF7F2;
         border: 1px solid #E5DEC9;
         border-radius: 12px;
+    }
+
+    /* Baris tab di tengah */
+    div[data-testid="stTabs"] > div[role="tablist"] {
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
     }
     </style>
     """,
