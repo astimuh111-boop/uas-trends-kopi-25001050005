@@ -95,6 +95,22 @@ st.markdown(
     [data-testid="stMetricDelta"] svg {
         fill: #15803D !important;
     }
+    [data-testid="stMetricDelta"] svg {
+        fill: #15803D !important;
+    }
+
+    /* Baris tab ke tengah & berjarak rapi */
+    div[data-testid="stTabs"] > div[role="tablist"] {
+        display: flex;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+    div[data-testid="stTabs"] button[role="tab"] {
+        padding: 8px 14px;
+        font-weight: 600;
+    }
     </style>
     """,
     unsafe_allow_html=True,
