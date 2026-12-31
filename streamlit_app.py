@@ -40,29 +40,16 @@ st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
-    html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    [data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #E8E2D5;
-        border-left: 4px solid #7BAFD4;
-        border-radius: 12px;
-        padding: 10px 12px;
-        box-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 1.45rem !important;
-        line-height: 1.2 !important;
-    }
-
-    button[data-baseweb="tab"] {
-        font-weight: 600;
-        border-radius: 8px 8px 0 0;
+    .judul-pill {
+        display: inline-block;
+        background-color: #EFE9DF;
+        border: 1px solid #DFD5C5;
+        color: #845309;
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
     }
     </style>
     """,
