@@ -56,64 +56,65 @@ st.markdown(
         margin-bottom: 10px;
     }
 
-    /* Samakan tinggi & bentuk 4 kartu metrik */
+    /* Kotak 4 metrik atas: tinggi seragam & isi di tengah */
     [data-testid="stMetric"] {
         background-color: #FFFFFF;
         border: 1px solid #E5DEC9;
         border-radius: 12px;
-        padding: 14px 16px;
-        min-height: 138px;
+        padding: 16px 14px;
+        min-height: 152px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
     }
 
-    /* Judul/label kartu metrik jadi pill ivory seperti Quick Insight & Temuan */
+    /* Judul/label 4 metrik: kotak persegi lembut (bukan oval), lebih besar & berjarak */
+    [data-testid="stMetricLabel"] {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2px;
+    }
     [data-testid="stMetricLabel"] > div {
         display: inline-block;
-        background-color: #EFE9DF;
-        border: 1px solid #DFD5C5;
-        color: #845309;
+        background-color: #F4EFE6;
+        border: 1px solid #D8CBB8;
+        color: #6B4206;
         font-weight: 700;
-        font-size: 0.84rem;
-        padding: 3px 10px;
-        border-radius: 999px;
+        font-size: 0.94rem;
+        letter-spacing: 0.01em;
+        padding: 6px 14px;
+        border-radius: 8px;
     }
 
+    /* Nilai (5, 53, Kopi Kenangan) di tengah & ada jarak dari judul */
     [data-testid="stMetricValue"] {
+        width: 100%;
+        display: flex;
+        justify-content: center;
         color: #1F2937;
         font-size: 1.55rem;
         font-weight: 700;
-        line-height: 1.2;
+        line-height: 1.25;
+        margin-top: 2px;
     }
 
-    /* Delta (khusus Tren paling naik) tetap hijau & rapi */
+    /* Delta hijau (+0.53 poin/periode) ikut di tengah */
     [data-testid="stMetricDelta"] {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         color: #15803D !important;
         font-weight: 600;
-        font-size: 0.86rem;
+        font-size: 0.9rem;
     }
     [data-testid="stMetricDelta"] svg {
         fill: #15803D !important;
     }
-
-    /* Kotak Quick Insight & Temuan bernuansa ivory */
-    [data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #FAF7F2;
-        border: 1px solid #E5DEC9;
-        border-radius: 12px;
-    }
-
-    /* Baris tab di tengah */
-    div[data-testid="stTabs"] > div[role="tablist"] {
-        justify-content: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 st.markdown(
     """
     <style>
