@@ -40,7 +40,7 @@ def gambar_tren(ax, df, halus=False):
     for kata in daftar_kata_kunci(df):
         ax.plot(data["Tanggal"], data[kata], label=kata, color=warna[kata], linewidth=2)
     ax.xaxis.set_major_formatter(FuncFormatter(_label_tanggal))
-    ax.set_title("Minat Pencarian dari Waktu ke Waktu" + (" (rata-rata 4 periode)" if halus else ""))
+    ax.set_title("Tren Pencarian Kopi Kekinian Indonesia" + (" (rata-rata 4 periode)" if halus else ""))
     ax.set_ylabel("Minat relatif (0-100)")
     ax.set_ylim(0, 105)
     ax.legend(frameon=False, ncol=min(5, len(daftar_kata_kunci(df))), loc="upper left")
@@ -53,7 +53,7 @@ def gambar_rata_rata(ax, df):
     batang = ax.barh(ring["Kata Kunci"], ring["Rata-rata"],
                      color=[warna[k] for k in ring["Kata Kunci"]])
     ax.bar_label(batang, fmt="%.1f", padding=3)
-    ax.set_title("Rata-rata Minat")
+    ax.set_title("Rata-rata Minat Merek Kopi")
     ax.set_xlabel("Minat relatif (0-100)")
     ax.set_xlim(0, max(ring["Rata-rata"].max() * 1.15, 1))
     ax.spines["top"].set_visible(False)
@@ -65,7 +65,7 @@ def gambar_porsi(ax, df):
     warna = warna_kata_kunci(df)
     batang = ax.barh(porsi.index, porsi.values, color=[warna[k] for k in porsi.index])
     ax.bar_label(batang, fmt="%.1f%%", padding=3)
-    ax.set_title("Porsi Minat dari Total")
+    ax.set_title("Porsi Minat dari Total Merek Kopi")
     ax.set_xlabel("Persen (%)")
     ax.set_xlim(0, max(porsi.max() * 1.18, 1))
     ax.spines["top"].set_visible(False)
@@ -84,7 +84,7 @@ def gambar_bulanan(ax, df, fig):
             nilai = tabel.values[i, j]
             ax.text(j, i, f"{nilai:.0f}", ha="center", va="center", fontsize=9,
                     color="white" if nilai > 55 else "#222222")
-    ax.set_title("Rata-rata Minat per Bulan")
+    ax.set_title("Peta Panas Minat Kopi per Bulan")
     fig.colorbar(gambar, ax=ax, fraction=0.025, pad=0.02, label="Minat")
 
 
@@ -112,7 +112,7 @@ def figure_bulanan(df):
     return fig
 
 
-def figure_dashboard(df, judul="Dashboard Analisis Google Trends"):
+def figure_dashboard(df, judul="Dashboard Tren Kopi Kekinian Indonesia (2026)"):
     """Dashboard 2 x 2 untuk disimpan sebagai PNG."""
     fig = Figure(figsize=(14, 9), dpi=100)
     fig.suptitle(judul, fontsize=16, fontweight="bold")
