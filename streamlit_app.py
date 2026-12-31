@@ -37,6 +37,40 @@ NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Un
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
+if "mulai_dashboard" not in st.session_state:
+    st.session_state.mulai_dashboard = True
+
+st.markdown(
+    """
+    <div style="
+        background: linear-gradient(135deg, #FAF7F2 0%, #EFE9DF 100%);
+        border: 1px solid #DFD5C5;
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-bottom: 18px;
+    ">
+        <div style="
+            display: inline-block;
+            background-color: #FFFFFF;
+            border: 1px solid #DFD5C5;
+            color: #845309;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        ">UAS PEMROGRAMAN PYTHON • BISNIS DIGITAL</div>
+        <h1 style="margin: 0 0 6px 0; color: #1F2937; font-size: 2rem;">
+            Tren Kopi Kekinian Indonesia
+        </h1>
+        <p style="margin: 0; color: #57534E; font-size: 0.98rem;">
+            Analisis minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee
+            berdasarkan <code>data/kopi_trends.csv</code>.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 st.markdown(
     """
     <style>
