@@ -25,11 +25,14 @@ def cari_baris_header(baris_baris):
     """Mencari nomor baris yang berisi judul kolom (misalnya 'Week,Shopee: (Indonesia)')."""
     for i, baris in enumerate(baris_baris):
         bagian = baris.split(",")
-        kolom_awal = bagian[0].strip().strip('"').strip("'").lower()
-if len(bagian) >= 2 and kolom_awal in KOLOM_WAKTU:
+        if len(bagian) >= 2:
+            kolom_awal = re.sub(r'^[\s"\']+|[\s"\']+$', "", bagian[0]).lower()
+            if kolom_awal in KOLOM_WAKTU:
+                return i
     # Cadangan: baris pertama yang berisi koma dan baris sesudahnya diawali tanggal
     for i, baris in enumerate(baris_baris[:-1]):
-        if "," in baris and re.match(r"^\d{4}-\d{2}", baris_baris[i + 1]):
+        baris_next = re.sub(r'^[\s"\']+', "", baris_baris[i + 1])
+        if "," in baris and re.match(r"^\d{4}-\d{2}", baris_next):
             return i
     return None
 
