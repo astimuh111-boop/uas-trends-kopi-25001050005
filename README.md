@@ -9,35 +9,33 @@ Proyek ini adalah bahan UAS mata kuliah **Pemrograman Python (Basic Programming)
 ---
 
 ## Identitas Pembuat
-*(Isi bagian ini dan hapus contoh di dalam kurung.)*
 
-| | |
-|---|---|
-| Nama | (Ayu Lestari) |
-| NIM | (2501001) |
-| Nomor dan nama topik | (Topik 1 – Marketplace) |
-| Link aplikasi online | (https://trends-ayulestari.streamlit.app) |
-| Link repositori GitHub | (https://github.com/ayulestari-bisdig/analisis-trends) |
+| Field | Isi |
+| :--- | :--- |
+| Nama | Asti Muharani |
+| NIM | 25001050005 |
+| Program Studi | Bisnis Digital |
+| Nomor dan nama topik | Tren Kopi Kekinian Indonesia |
+| Link aplikasi online | https://uas-trends-kopi-25001050005-cateqg3ntz8zwab2devszd.streamlit.app |
+| Link repositori GitHub | https://github.com/astimuh111-boop/uas-trends-kopi-25001050005 |
 
 ## Sumber Data
-*(Isi sesuai data Google Trends yang Anda unduh.)*
 
-| | |
-|---|---|
-| Kata kunci | (Shopee, TikTok Shop, Tokopedia, Lazada, Blibli) |
-| Wilayah | (Indonesia) |
-| Periode | (12 bulan terakhir) |
-| Tanggal unduh | (5 Januari 2027) |
-| Nama file | (data/marketplace_2026.csv) |
+| Field | Isi |
+| :--- | :--- |
+| Kata kunci | Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, Tomoro Coffee |
+| Wilayah | Indonesia |
+| Periode | 53 periode mingguan (28 Des 2025 – 27 Des 2026) |
+| Tanggal unduh | 31 Desember 2026 |
+| Nama file | data/kopi_trends.csv |
 
 ## Daftar Perubahan
-*(Tulis setiap latihan yang Anda kerjakan dari `PANDUAN_MODIFIKASI.md`.)*
 
 | Latihan | Yang diubah |
-|---|---|
-| (1) | (Nama aplikasi menjadi "TrendScope: Persaingan Marketplace", nama tab diganti) |
-| (2) | (Warna kata kunci mengikuti warna merek) |
-| ... | ... |
+| :--- | :--- |
+| (1)–(7) | Tema Warm Ivory (`.streamlit/config.toml`), palet warna merek, dashboard 4 panel, *pie chart* berlabel putih tebal, dan perapihan grafik di `grafik.py` |
+| (8a)–(8b) | Penambahan identitas pembuat & topik pada tampilan/caption (`streamlit_app.py`) serta laporan TXT (`laporan.py`) |
+| (9) | Penambahan temuan terendah (*Fore Coffee*, rata-rata 7.6) dan kalimat analisis formal-akademis pada `analisis.py` |
 
 ---
 
