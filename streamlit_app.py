@@ -37,6 +37,45 @@ NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Un
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Kartu metrik KPI lebih rapi */
+    [data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E8E2D5;
+        border-left: 4px solid #7BAFD4;
+        border-radius: 12px;
+        padding: 12px 16px;
+        box-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
+    }
+
+    /* Tab lebih tegas */
+    button[data-baseweb="tab"] {
+        font-weight: 600;
+        border-radius: 8px 8px 0 0;
+    }
+
+    /* Kotak Temuan / Insight box */
+    .insight-card {
+        background-color: #F4F8FB;
+        border: 1px solid #D6E6F2;
+        border-left: 5px solid #4A89B8;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-top: 8px;
+        margin-bottom: 12px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 
 # =============================================================================
