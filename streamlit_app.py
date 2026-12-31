@@ -115,20 +115,6 @@ st.markdown(
     [data-testid="stMetricDelta"] svg {
         fill: #15803D !important;
     }
-st.markdown(
-    """
-    <style>
-    .judul-pill {
-        display: inline-block;
-        background-color: #EFE9DF;
-        border: 1px solid #DFD5C5;
-        color: #845309;
-        font-weight: 700;
-        font-size: 0.92rem;
-        padding: 4px 12px;
-        border-radius: 999px;
-        margin-bottom: 10px;  
-    }
     </style>
     """,
     unsafe_allow_html=True,
