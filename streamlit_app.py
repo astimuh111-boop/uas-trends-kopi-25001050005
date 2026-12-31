@@ -46,31 +46,23 @@ st.markdown(
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Kartu metrik KPI lebih rapi */
     [data-testid="stMetric"] {
         background-color: #FFFFFF;
         border: 1px solid #E8E2D5;
         border-left: 4px solid #7BAFD4;
         border-radius: 12px;
-        padding: 12px 16px;
+        padding: 10px 12px;
         box-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
     }
 
-    /* Tab lebih tegas */
+    [data-testid="stMetricValue"] {
+        font-size: 1.45rem !important;
+        line-height: 1.2 !important;
+    }
+
     button[data-baseweb="tab"] {
         font-weight: 600;
         border-radius: 8px 8px 0 0;
-    }
-
-    /* Kotak Temuan / Insight box */
-    .insight-card {
-        background-color: #F4F8FB;
-        border: 1px solid #D6E6F2;
-        border-left: 5px solid #4A89B8;
-        border-radius: 12px;
-        padding: 16px 20px;
-        margin-top: 8px;
-        margin-bottom: 12px;
     }
     </style>
     """,
