@@ -175,6 +175,13 @@ with tabs[0]:   # Ringkasan
     tabel = ring.copy()
     tabel["Tanggal Puncak"] = tabel["Tanggal Puncak"].map(format_tanggal)
     st.dataframe(tabel.drop(columns=["Kemiringan"]), hide_index=True, width="stretch")
+    merek_teratas = ring.iloc[0]
+    merek_terendah = ring.iloc[-1]
+    selisih_rata = float(merek_teratas["Rata-rata"] - merek_terendah["Rata-rata"])
+    st.caption(
+        f"Quick Insight: Selisih rata-rata {merek_teratas['Kata Kunci']} vs "
+        f"{merek_terendah['Kata Kunci']} sebesar {selisih_rata:.1f} poin."
+    )
     with st.container(border=True):
             st.subheader("Temuan")
             for kalimat in temuan(df):
