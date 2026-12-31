@@ -21,6 +21,8 @@ def teks_laporan(df, nama_sumber=""):
         f"Sumber data : {nama_sumber}",
         f"Periode     : {format_tanggal(df['Tanggal'].min())} - {format_tanggal(df['Tanggal'].max())}",
         f"Dibuat      : {datetime.now().strftime('%d-%m-%Y %H:%M')}",
+        "Disusun oleh: Asti Muharani (25001050005)",
+        "Topik        : Tren Kopi Kekinian Indonesia",
         "",
         "RINGKASAN PER KATA KUNCI",
         "-" * 60,
