@@ -111,6 +111,29 @@ st.markdown(
         padding: 8px 14px;
         font-weight: 600;
     }
+    /* Paksa tablist & wrapper dalamnya ke tengah */
+    div[data-testid="stTabs"] > div[role="tablist"],
+    [data-baseweb="tab-list"] {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    [data-baseweb="tab-list"] > div {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    div[data-testid="stTabs"] button[role="tab"] {
+        padding: 8px 14px;
+        font-weight: 600;
+    }
     </style>
     """,
     unsafe_allow_html=True,
