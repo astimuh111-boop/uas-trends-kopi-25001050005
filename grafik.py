@@ -44,7 +44,6 @@ def gambar_tren(ax, df, halus=False):
     ax.set_ylabel("Minat relatif (0-100)")
     ax.set_ylim(0, 105)
     ax.legend(frameon=False, ncol=min(5, len(daftar_kata_kunci(df))), loc="upper right")
-```[cite: 13, 17]
     _rapikan(ax)
 
 
